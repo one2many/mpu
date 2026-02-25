@@ -1,15 +1,45 @@
 services:
-  ova_dev:
+  db:
+    image: postgres:16-alpine
+    container_name: mpu_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mpu
+      POSTGRES_USER: mpu
+      POSTGRES_PASSWORD: mpu
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mpu -d mpu"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  mpu_dev:
     build:
       context: .           # location of your Dockerfile
       dockerfile: Dockerfile
-    container_name: ova_dev
+    container_name: mpu_dev
     ports:
       - "8000:8000"
     volumes:
       - .:/app
     environment:
-      DJANGO_SETTINGS_MODULE: ova.settings.dev
+      DJANGO_SETTINGS_MODULE: mpu.settings.dev
       DEBUG: 1
+      DB_ENGINE: django.db.backends.postgresql
+      DATABASE_URL: postgresql://mpu:mpu@db:5432/mpu
+      DJANGO_SECRET_KEY: dev-secret-key-change-in-production
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py runserver 0.0.0.0:8000"
     stdin_open: true   # same as -i
     tty: true          # same as -t
+
+volumes:
+  postgres_data:

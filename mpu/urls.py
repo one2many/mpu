@@ -11,12 +11,12 @@ from search import views as search_views
 from .views import chrome_devtools_dummy
 
 # Import admin module to register analytics dashboard URLs
-from . import admin as ova_admin  # noqa: F401
+from . import admin as mpu_admin  # noqa: F401
 
 urlpatterns = [
     path("api/", include("courses.urls")),
-    path("django-ova-admin/", admin.site.urls),
-    path("ova-admin/", include(wagtailadmin_urls)),
+    path("django-mpu-admin/", admin.site.urls),
+    path("mpu-admin/", include(wagtailadmin_urls)),
     path("documents/", include(wagtaildocs_urls)),
     path("search/", search_views.search, name="search"),
     # Custom auth views MUST come before allauth.urls to override login code views

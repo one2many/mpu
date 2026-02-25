@@ -8,7 +8,7 @@ __pycache__/
 db.sqlite3
 /media/
 *.env
-ova/settings/*.env
+mpu/settings/*.env
 
 # temp files
 temp/
@@ -127,4 +127,7 @@ GitHub.sublime-settings
 .DS_Store
 
 # Internal
-/ova/static/media/people/original
+/mpu/static/media/people/original
+
+# Claude Code working files
+.claude/

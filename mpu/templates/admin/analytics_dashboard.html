@@ -423,7 +423,7 @@ document.getElementById('download-json-btn').addEventListener('click', function(
     const a = document.createElement('a');
     const timestamp = new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '').replace(/(\d{8})(\d{6})/, '$1_$2');
     a.href = url;
-    a.download = `ova_analytics_${timestamp}.json`;
+    a.download = `mpu_analytics_${timestamp}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

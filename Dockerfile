@@ -8,7 +8,7 @@ FROM python:3.13-slim-bookworm
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PORT=8000 \
-    DJANGO_SETTINGS_MODULE=ova.settings.dev \
+    DJANGO_SETTINGS_MODULE=mpu.settings.dev \
     DEBUG=1
 
 # Install system dependencies required by Wagtail/Django
@@ -46,5 +46,5 @@ RUN uv pip compile --generate-hashes pyproject.toml > requirements.txt && \
 EXPOSE 8000
 
 # Command to run migrations (optional) and start Daphne
-#CMD set -xe; python manage.py migrate --noinput; daphne -b 0.0.0.0 -p 8000 ova.asgi:application
-CMD set -xe; daphne -b 0.0.0.0 -p 8000 ova.asgi:application
+#CMD set -xe; python manage.py migrate --noinput; daphne -b 0.0.0.0 -p 8000 mpu.asgi:application
+CMD set -xe; daphne -b 0.0.0.0 -p 8000 mpu.asgi:application

@@ -1,4 +1,4 @@
-name: Build, test, and deploy Python app to Azure Web App - ova
+name: Build, test, and deploy Python app to Azure Web App - mpu
 
 on:
   # push:
@@ -66,7 +66,7 @@ jobs:
         uses: azure/webapps-deploy@v2
         id: deploy-to-webapp
         with:
-          app-name: 'ova'
+          app-name: 'mpu'
           slot-name: 'Production'
 # jobs:
 #   build-test-deploy:
@@ -87,7 +87,7 @@ jobs:
 #       - name: Deploy to Azure Web App
 #         uses: azure/webapps-deploy@v3
 #         with:
-#           app-name: 'ova'
+#           app-name: 'mpu'
 #           slot-name: 'Production'
 #           package: .
 
